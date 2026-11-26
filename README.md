@@ -13,7 +13,7 @@ Makes every 8BitDo controller work with [Better than Adventure!](https://bettert
 - Licensed MIT; the bundled mapping data is SDL GameControllerDB data under the zlib license
 - Source and releases: <https://github.com/psampir/bta-8bitdo> ·
   [Releases](https://github.com/psampir/bta-8bitdo/releases)
-- Modrinth: [modrinth.com/mod/bta-8bitdo](https://modrinth.com/mod/bta-8bitdo) — draft, awaiting review
+- Modrinth: [modrinth.com/mod/bta-8bitdo](https://modrinth.com/mod/bta-8bitdo)
 
 ## The problem
 
@@ -45,8 +45,8 @@ from the GUID the device actually reports:
 03000000c82d00000b31000000010000,8BitDo Ultimate 2,a:b0,b:b1,...,x:b2,y:b3,
 ```
 
-`glfwUpdateGamepadMappings()` is additive — BTA loading its own database afterwards does
-not remove the extra entry — so the pad is already a gamepad when `initGLFW` counts
+`glfwUpdateGamepadMappings()` is additive: BTA loading its own database afterwards does
+not remove the extra entry, so the pad is already a gamepad when `initGLFW` counts
 controllers, and BTA logs `1 controllers found!`.
 
 Moving parts:
@@ -77,7 +77,7 @@ file.
 
 ## Requirements
 
-- A **Babric BTA 8.0.1 instance** — plain BTA 8.0.1 cannot load mods. Use
+- A **Babric BTA 8.0.1 instance**; plain BTA 8.0.1 cannot load mods. Use
   `bta_fabric_instance_8.0.1.zip` from [Turnip-Labs](https://github.com/Turnip-Labs)
   (Fabric loader `0.18.4-bta.11`), either in Prism/MultiMC or by unpacking it and running
   its launcher.
@@ -86,7 +86,9 @@ file.
 
 ## Install
 
-1. Build the jar (below) or take it from `build/libs/eightbitdo-1.0.1+8.0.1.jar`.
+1. Download `eightbitdo-1.0.1+8.0.1.jar` from
+   [GitHub Releases](https://github.com/psampir/bta-8bitdo/releases/latest) or
+   [Modrinth](https://modrinth.com/mod/bta-8bitdo), or build it from source below.
 2. Drop it into the instance's `mods` folder:
    `.minecraft/mods/eightbitdo-1.0.1+8.0.1.jar` (Prism: right-click the instance →
    *Folder* → *Minecraft* → `mods`).
@@ -99,7 +101,7 @@ file.
    ```
 
 4. In *Options → Controls* the pad appears as `(UNKNOWN)`; that is expected. The controller
-   setup screen also has a `Layout` button — pick `NINTENDO SWITCH` if your pad has a
+   setup screen also has a `Layout` button: pick `NINTENDO SWITCH` if your pad has a
    Switch-style ABXY shell (see below).
 
 ## In game
@@ -118,7 +120,7 @@ in that table, so the controller is labelled `(UNKNOWN)`. This is cosmetic: BTA'
 controller type already uses the **XBOX layout and the `xbox_360` glyphs**, so buttons,
 sticks, triggers and the on-screen prompts all behave like an Xbox pad.
 
-If your pad has a Switch-style ABXY shell, set its layout to `switch` — see below. The
+If your pad has a Switch-style ABXY shell, set its layout to `switch` (see below). The
 button added by this mod does that without a second mixin into `ControllerTypeDatabase`.
 
 ## Button layouts (ABXY shells)
@@ -137,8 +139,8 @@ apart**. The families that ship in both shells are:
 - Ultimate C Wireless / Ultimate C Bluetooth
 - Ultimate 2.4G / Ultimate Bluetooth
 
-Each pair shares one USB product id — `310b` for the Ultimate 2 / Ultimate 2C line, `3106`
-for the Ultimate C / Ultimate 2.4G line — and usually the same GLFW name, because that name
+Each pair shares one USB product id (`310b` for the Ultimate 2 / Ultimate 2C line, `3106`
+for the Ultimate C / Ultimate 2.4G line) and usually the same GLFW name, because that name
 comes from the mapping database. Auto-detection is therefore impossible and the layout is a
 manual, per-device choice; the mod ships with `AUTO` for every pad.
 
@@ -160,7 +162,7 @@ AUTO  ->  XBOX 360  ->  NINTENDO SWITCH  ->  AUTO
 - `AUTO` shows the effective type in brackets and hands the pad back to BTA's database
   (`UNKNOWN`, which draws Xbox glyphs, for most 8BitDo pads).
 - `XBOX 360` forces `xbox_360`.
-- `NINTENDO SWITCH` forces `switch` — the right choice for a Switch-shell pad, because
+- `NINTENDO SWITCH` forces `switch`, the right choice for a Switch-shell pad, because
   BTA's `switch.png` draws `B/A/Y/X` exactly where the shell has them, with no
   `controllerSwapAB/XY` setting needed.
 
@@ -256,8 +258,8 @@ line per check.
 name, body and complete mapping line), the gamepad state readback, and calls
 `registerMissingGamepads()` a second time to prove nothing is registered twice. It also
 feeds BTA's whole bundled database to GLFW afterwards to prove the extra mapping survives
-(the order `InputHandler.initGLFW` actually uses) — when `BTA_JAR` points at the instance's
-`bta-v8.0.1.jar`.
+(the order `InputHandler.initGLFW` actually uses). This runs when `BTA_JAR` points at the
+instance's `bta-v8.0.1.jar`.
 
 Before either harness runs, `javap` inspects that jar and fails if `InputHandler.initGLFW`/
 `poll`, `ControllerType.fromController(GlfwGamepad)` or `ScreenControllerSetup.init`/`tick`
@@ -306,7 +308,7 @@ counted as registered once `glfwJoystickIsGamepad()` actually returns true for t
 
 - The mixins hook BTA internals: `InputHandler.initGLFW`/`poll`,
   `ControllerType.fromController` and `ScreenControllerSetup.init`/`tick`. A BTA version
-  that renames or restructures them fails fast — `tools/verify.fish` checks the targets with
+  that renames or restructures them fails fast: `tools/verify.fish` checks the targets with
   `javap`, the build breaks on a missing class, and a runtime mismatch makes Mixin log an
   injection error. Nothing else in BTA is modified.
 - The button layout is a manual choice. Pads that share an id but not a shell cannot be
@@ -346,7 +348,7 @@ counted as registered once `glfwJoystickIsGamepad()` actually returns true for t
   (zlib license, Copyright (c) 1997-2024 Sam Lantinga), merged with the database bundled in
   BTA 8.0.1. The zlib notice is reproduced in `LICENSE` and at the top of
   `eightbitdo-mappings.txt`.
-- Icon: artwork supplied by the project author — see [`docs/logo/`](docs/logo/).
+- Icon: artwork supplied by the project author; see [`docs/logo/`](docs/logo/).
   It is not the official 8BitDo wordmark.
 - Project scaffold: [Turnip-Labs/bta-example-mod](https://github.com/Turnip-Labs/bta-example-mod)
   (branch `8.0`).
