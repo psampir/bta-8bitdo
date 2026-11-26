@@ -1,5 +1,5 @@
-<p align="center">
-  <img src="docs/logo/icon.png" width="128" alt="8BitDo Controller Support icon: BTA over 8BitDo">
+<p align="left">
+  <img src="docs/logo/icon.png" width="96" alt="8BitDo Controller Support icon: BTA over 8BitDo">
 </p>
 
 # 8BitDo Controller Support
@@ -36,7 +36,7 @@ while the snapshot only knows that product at revision `0x0114`
 `0 controllers found!` and ignores the pad even though the kernel driver (`xpad`) works
 fine and other SDL games see it.
 
-## What the mod does
+## What it does
 
 It registers the missing mapping **at runtime**, one line per attached 8BitDo pad, built
 from the GUID the device actually reports:
@@ -341,7 +341,7 @@ counted as registered once `glfwJoystickIsGamepad()` actually returns true for t
 - `tools/VerifyLayout.java`: 25 checks over the config parser, precedence, `auto`, saving,
   reloading and removal.
 
-## Credits and license
+## License
 
 - Mod code: MIT, see `LICENSE`.
 - Controller mapping data: [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB)
